@@ -62,12 +62,14 @@ function load(fetchImpl, opts = {}) {
       createElement: () => mkScript(),
       head,
       body: { classList: el().classList },
+      documentElement: { classList: el().classList },
       readyState: opts.readyState || 'loading',
       addEventListener: (ev, fn, o) => docListeners.push({ ev, fn, o }),
     },
     navigator: { userAgent: '', platform: '', maxTouchPoints: 0 },
     location: { origin: 'https://portal.invalid', reload: () => {} },
     addEventListener: () => {},
+    scrollTo: (...args) => logs.push(['scrollTo', ...args].join(' ')),
     fetch: fetchImpl,
     // ssaScheduleRenew の約 1 時間の timer で試験が終わらなくならないよう unref する
     setTimeout: (fn, ms) => { const t = setTimeout(fn, ms); t.unref(); return t; },
@@ -80,6 +82,16 @@ function load(fetchImpl, opts = {}) {
   ctx.SSA_EXCHANGE_TIMEOUT_MS = 40;
   return { ctx, store, els, logs, docListeners, scripts };
 }
+
+test('表示開始: 外側だけを固定して上端へ戻す', () => {
+  const { ctx, els, logs } = load(() => Promise.reject(new Error('unexpected fetch')));
+  assert.equal(ctx.document.documentElement.classList.contains('portal-app-on'), false);
+  ctx.showApp('');
+  assert.equal(ctx.document.documentElement.classList.contains('portal-app-on'), true);
+  assert.equal(els['auth-page'].style.display, 'none');
+  assert.equal(els.app.style.display, 'block');
+  assert.ok(logs.includes('scrollTo 0 0'));
+});
 
 const resp = (status, body) => Promise.resolve({
   status, ok: status >= 200 && status < 300, json: () => Promise.resolve(body),

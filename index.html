@@ -31,6 +31,12 @@
       color: white;
     }
 
+    html.portal-app-on,
+    html.portal-app-on body {
+      overflow: hidden;
+      overscroll-behavior-y: none;
+    }
+
     /* メインアプリスタイル */
     #app {
       height: 100%;
@@ -840,6 +846,8 @@
 
       // メインアプリを表示
       document.getElementById('app').style.display = 'block';
+      document.documentElement.classList.add('portal-app-on');
+      window.scrollTo(0, 0);
 
       // Vue.jsアプリにメールアドレスを渡す
       if (window.app) {
