@@ -440,6 +440,54 @@
     </div>
   </div>
 
+  <script>
+    (function () {
+      if (new URLSearchParams(window.location.search).get('layout-debug') !== '1') return;
+      var panel = document.createElement('aside');
+      panel.setAttribute('aria-label', '画面配置の診断');
+      panel.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:10000;background:#111;color:#fff;padding:8px;font:12px monospace;max-height:45vh;overflow:auto';
+      var close = document.createElement('button');
+      close.type = 'button';
+      close.textContent = '診断を閉じる';
+      close.style.cssText = 'min-height:44px';
+      var output = document.createElement('pre');
+      output.style.cssText = 'color:inherit;white-space:pre-wrap;margin:0';
+      panel.append(close, output);
+      document.body.appendChild(panel);
+      var viewport = window.visualViewport;
+      function measure() {
+        var bar = document.getElementById('ssac-toolbar-frame');
+        var rect = bar ? bar.getBoundingClientRect() : null;
+        output.textContent = JSON.stringify({
+          screen: [screen.width, screen.height],
+          inner: [innerWidth, innerHeight],
+          outer: [outerWidth, outerHeight],
+          scroll: [scrollX, scrollY],
+          visual: viewport ? { width: viewport.width, height: viewport.height, top: viewport.offsetTop, scale: viewport.scale } : null,
+          toolbar: rect ? { top: rect.top, bottom: rect.bottom, height: rect.height } : null
+        }, null, 2);
+      }
+      window.addEventListener('resize', measure);
+      window.addEventListener('scroll', measure);
+      window.addEventListener('load', measure);
+      if (viewport) {
+        viewport.addEventListener('resize', measure);
+        viewport.addEventListener('scroll', measure);
+      }
+      close.addEventListener('click', function () {
+        window.removeEventListener('resize', measure);
+        window.removeEventListener('scroll', measure);
+        window.removeEventListener('load', measure);
+        if (viewport) {
+          viewport.removeEventListener('resize', measure);
+          viewport.removeEventListener('scroll', measure);
+        }
+        panel.remove();
+      }, { once: true });
+      measure();
+    })();
+  </script>
+
   <!-- メインアプリ -->
   <iframe id="ssac-toolbar-frame" title="SSAC toolbar" src="ssac-toolbar/toolbar.html"></iframe>
   <div id="app">
