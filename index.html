@@ -599,11 +599,11 @@
                🔴 スマホでは出さない — 落とすのは Windows 用の .ps1。
                🔴 ラベルは **必ず `{{ installerLabel }}` を通す** — ここに文字や絵文字を
                   直書きすると、状態 (⏳ / ✅ / ⚠️) が出なくなるのに
-                  `installerLabel === 'SSAC'` の検査は緑のまま通ってしまう (2026-08-27 レイ指摘)。
+                  `installerLabel === 'Onboarding'` の検査は緑のまま通ってしまう (2026-08-27 レイ指摘)。
                🔴 aria-label は**固定文**。ラベルが文字/絵文字で入れ替わるので、
-                  読み上げは短い 'SSAC' や '⏳' ではなく用途を言わせる。 -->
+                  読み上げは短い 'Onboarding' や '⏳' ではなく用途を言わせる。 -->
           <button v-if="installerVisible" class="action-btn" @click="downloadSsmInstaller"
-            aria-label="SSAC と runclaude-ssm のインストーラーをダウンロード" :aria-busy="installerBusy"
+            aria-label="Onboarding: SSAC と runclaude-ssm のインストーラーをダウンロード" :aria-busy="installerBusy"
             :title="installerTitle">{{ installerLabel }}</button>
           <button class="action-btn" @click="logout">ログアウト</button>
         </div>
@@ -703,8 +703,11 @@
     // 🔴 ラベルは **文字「SSM」**。ひろくん指示 2026-08-27
     // 「シノの識別子じゃなくて別のアイコンか文字に」 — 🛠️ は GNOME (シノ) の識別子なので、
     // 誰の識別子でもなく中身が分かる文字にした。忙しい/成功/失敗の一時表示は絵文字のまま。
-    var SSM_INSTALLER_IDLE = 'SSAC';   // 2026-09-28 ひろくん「ボタンのタイトルはSSMからSSACに」
-    var SSM_INSTALLER_TITLE = 'SSAC + runclaude-ssm のインストーラーをダウンロード — Windows PC 用。\n'
+    // 2026-09-28 ひろくん「ボタンのタイトルはSSMからSSACに」→
+    // 2026-12-05 (ひろくん・フェーズ ③ D-P3-1): 『SSA の SSAC というリンク』は Onboarding と呼ぶ。**表示だけ**変える
+    // (落とすファイル名 SSM_INSTALLER_FILE = 'ssac-setup.ps1' は配布口の契約なのでそのまま)。
+    var SSM_INSTALLER_IDLE = 'Onboarding';
+    var SSM_INSTALLER_TITLE = 'Onboarding: SSAC + runclaude-ssm のインストーラーをダウンロード — Windows PC 用。\n'
       + 'PowerShell で: powershell -ExecutionPolicy Bypass -File .\\' + SSM_INSTALLER_FILE;
 
     /**
