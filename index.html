@@ -603,7 +603,7 @@
                🔴 aria-label は**固定文**。ラベルが文字/絵文字で入れ替わるので、
                   読み上げは短い 'Onboarding' や '⏳' ではなく用途を言わせる。 -->
           <button v-if="installerVisible" class="action-btn" @click="downloadSsmInstaller"
-            aria-label="Onboarding: runclaude-ssm のインストーラーをダウンロード" :aria-busy="installerBusy"
+            aria-label="Onboarding: runclaude のインストーラーをダウンロード" :aria-busy="installerBusy"
             :title="installerTitle">{{ installerLabel }}</button>
           <button class="action-btn" @click="logout">ログアウト</button>
         </div>
@@ -707,7 +707,7 @@
     // 2026-12-05 (ひろくん・フェーズ ③ D-P3-1): 『SSA の SSAC というリンク』は Onboarding と呼ぶ。**表示だけ**変える
     // (落とすファイル名 SSM_INSTALLER_FILE = 'ssac-setup.ps1' は配布口の契約なのでそのまま)。
     var SSM_INSTALLER_IDLE = 'Onboarding';
-    var SSM_INSTALLER_TITLE = 'Onboarding: runclaude-ssm のインストーラーをダウンロード — Windows PC 用。\n'
+    var SSM_INSTALLER_TITLE = 'Onboarding: runclaude のインストーラーをダウンロード — Windows PC 用。\n'
       + 'PowerShell で: powershell -ExecutionPolicy Bypass -File .\\' + SSM_INSTALLER_FILE;
 
     /**
